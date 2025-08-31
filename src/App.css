@@ -1,0 +1,81 @@
+.proposal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe0e9 0%, #c1f0f6 100%);
+  overflow: hidden;
+}
+
+.animated-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  animation: textWave 2.5s infinite linear;
+}
+
+.animated-text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px) scale(0.8);
+  animation: fadeInUp 0.8s forwards, glowPulse 2s infinite alternate;
+  animation-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  color: #e75480;
+  text-shadow: 0 0 8px #fff, 0 0 16px #e75480;
+  font-weight: bold;
+  font-size: 2.5rem;
+  margin: 0 2px;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    color: #e75480;
+    text-shadow: 0 0 8px #fff, 0 0 16px #e75480;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.2);
+    color: #ffb6c1;
+    text-shadow: 0 0 16px #fff, 0 0 32px #ffb6c1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    color: #e75480;
+    text-shadow: 0 0 8px #fff, 0 0 16px #e75480;
+  }
+}
+
+/* Glowing pulse effect */
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 8px #fff, 0 0 16px #e75480;
+  }
+  100% {
+    text-shadow: 0 0 24px #fff, 0 0 48px #e75480;
+  }
+}
+
+/* Gentle wave effect for the whole text */
+@keyframes textWave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.moving-heart {
+  font-size: 3rem;
+  position: absolute;
+  top: 60%;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
